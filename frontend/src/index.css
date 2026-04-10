@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@theme inline {
+  /* --- Backgrounds --- */
+  --color-bg-base:          var(--tf-color-bg-base);
+  --color-bg-editor:        var(--tf-color-bg-editor);
+  --color-bg-panel:         var(--tf-color-bg-panel);
+  --color-bg-overlay:       var(--tf-color-bg-overlay);
+  --color-bg-action:        var(--tf-color-bg-action);
+  --color-bg-action-hover:  var(--tf-color-bg-action-hover);
+  --color-bg-action-active: var(--tf-color-bg-action-active);
+  --color-bg-action-subtle: var(--tf-color-bg-action-subtle);
+
+  /* --- Text --- */
+  --color-text-base:        var(--tf-color-text-base);
+  --color-text-muted:       var(--tf-color-text-muted);
+  --color-text-faint:       var(--tf-color-text-faint);
+  --color-text-on-action:   var(--tf-color-text-on-action);
+  --color-text-accent:      var(--tf-color-text-accent);
+
+  /* --- Borders --- */
+  --color-border-ui:        var(--tf-color-border-ui);
+  --color-border-ui-strong: var(--tf-color-border-ui-strong);
+  --color-border-focus:     var(--tf-color-border-focus);
+
+  /* --- Output panel --- */
+  --color-text-stdout:      var(--tf-color-text-stdout);
+  --color-text-stderr:      var(--tf-color-text-stderr);
+
+  /* --- Spacing --- */
+  --spacing-xs:    var(--tf-spacing-xs);
+  --spacing-sm:    var(--tf-spacing-sm);
+  --spacing-md:    var(--tf-spacing-md);
+  --spacing-lg:    var(--tf-spacing-lg);
+  --spacing-xl:    var(--tf-spacing-xl);
+  --spacing-2xl:   var(--tf-spacing-2xl);
+  --spacing-3xl:   var(--tf-spacing-3xl);
+  --spacing-panel: var(--tf-spacing-panel);
+
+  /* --- Border radius --- */
+  --radius-sm:   var(--tf-radius-sm);
+  --radius-md:   var(--tf-radius-md);
+  --radius-lg:   var(--tf-radius-lg);
+  --radius-xl:   var(--tf-radius-xl);
+  --radius-full: var(--tf-radius-full);
+
+  /* --- Shadows --- */
+  --shadow-sm: var(--tf-shadow-sm);
+  --shadow-md: var(--tf-shadow-md);
+  --shadow-lg: var(--tf-shadow-lg);
+
+  /* Animation */
+  --animate-spin: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

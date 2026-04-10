@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "themeforge": {
+      "command": "npx",
+      "args": ["-y", "@arpit194/themeforge-mcp"]
+    }
+  }
+}
