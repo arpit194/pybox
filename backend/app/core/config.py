@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     # Execution limits
     EXECUTION_TIMEOUT_SECONDS: int = 10
+    PACKAGE_INSTALL_TIMEOUT_SECONDS: int = 120  # pip install can be slow
     EXECUTION_MEMORY_LIMIT_MB: int = 128
     EXECUTION_CPU_QUOTA: int = 50000  # Docker cpu_quota (50% of one core)
 

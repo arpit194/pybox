@@ -1,0 +1,34 @@
+{
+  "defaultAction": "SCMP_ACT_ALLOW",
+  "syscalls": [
+    {
+      "names": [
+        "unshare",
+        "setns",
+        "pivot_root",
+        "mount",
+        "umount2",
+        "kexec_load",
+        "kexec_file_load",
+        "init_module",
+        "finit_module",
+        "delete_module",
+        "syslog",
+        "acct",
+        "iopl",
+        "ioperm",
+        "keyctl",
+        "add_key",
+        "request_key",
+        "clock_settime",
+        "settimeofday",
+        "adjtimex",
+        "stime",
+        "ptrace",
+        "perf_event_open",
+        "bpf"
+      ],
+      "action": "SCMP_ACT_ERRNO"
+    }
+  ]
+}

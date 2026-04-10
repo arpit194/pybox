@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.router import execute
+from app.router import execute, lsp
 
 app = FastAPI(
     title="PyBox API",
@@ -19,6 +19,7 @@ app.add_middleware(
 )
 
 app.include_router(execute.router, prefix="/api/v1")
+app.include_router(lsp.router, prefix="/api/v1")
 
 
 @app.get("/health")

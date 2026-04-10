@@ -4,6 +4,7 @@ import { api } from "../../api/client";
 import type { OutputLine } from "../../api/types";
 import { EditorPane } from "./EditorPane";
 import { OutputPanel } from "./OutputPanel";
+import { PackageInput } from "./PackageInput";
 import { RunButton } from "./RunButton";
 
 type RunState = "idle" | "running" | "done";
@@ -15,6 +16,7 @@ print("Hello, world!")
 
 export function HomeRouteComponent() {
   const [code, setCode] = useState(DEFAULT_CODE);
+  const [packages, setPackages] = useState<string[]>([]);
   const [lines, setLines] = useState<OutputLine[]>([]);
   const [exitInfo, setExitInfo] = useState<ExitInfo | null>(null);
   const [runState, setRunState] = useState<RunState>("idle");
@@ -34,7 +36,7 @@ export function HomeRouteComponent() {
     setRunState("running");
 
     try {
-      const result = await api.execute({ code }, abortRef.current.signal);
+      const result = await api.execute({ code, packages }, abortRef.current.signal);
       const newLines: OutputLine[] = [];
       if (result.stdout) newLines.push({ stream: "stdout", text: result.stdout });
       if (result.stderr) newLines.push({ stream: "stderr", text: result.stderr });
@@ -89,6 +91,11 @@ export function HomeRouteComponent() {
         <div className="flex-1 overflow-hidden bg-bg-editor">
           <EditorPane value={code} onChange={setCode} />
         </div>
+        <PackageInput
+          packages={packages}
+          onChange={setPackages}
+          disabled={runState === "running"}
+        />
         <div className="h-72 shrink-0">
           <OutputPanel lines={lines} exitInfo={exitInfo} runState={runState} />
         </div>

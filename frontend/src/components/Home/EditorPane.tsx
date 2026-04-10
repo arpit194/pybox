@@ -1,4 +1,8 @@
+import { useEffect, useRef } from "react";
 import MonacoEditor from "@monaco-editor/react";
+import type { Monaco } from "@monaco-editor/react";
+import type { editor, Position } from "monaco-editor";
+import { PylspClient } from "./PylspClient";
 
 type EditorPaneProps = {
   value: string;
@@ -6,12 +10,45 @@ type EditorPaneProps = {
 };
 
 export function EditorPane({ value, onChange }: EditorPaneProps) {
+  const clientRef = useRef<PylspClient | null>(null);
+
+  useEffect(() => {
+    return () => {
+      clientRef.current?.dispose();
+      clientRef.current = null;
+    };
+  }, []);
+
+  function onMount(editorInstance: editor.IStandaloneCodeEditor, monaco: Monaco) {
+    const client = new PylspClient(
+      "ws://localhost:8000/api/v1/lsp",
+      editorInstance,
+      monaco,
+    );
+    clientRef.current = client;
+
+    monaco.languages.registerCompletionItemProvider("python", {
+      triggerCharacters: [".", " ", "("],
+      provideCompletionItems: async (_model: editor.ITextModel, position: Position) =>
+        ({ suggestions: await client.completions(position) }),
+    });
+
+    monaco.languages.registerHoverProvider("python", {
+      provideHover: async (_model: editor.ITextModel, position: Position) => {
+        const text = await client.hover(position);
+        if (!text) return null;
+        return { contents: [{ value: `\`\`\`python\n${text}\n\`\`\`` }] };
+      },
+    });
+  }
+
   return (
     <MonacoEditor
       value={value}
       language="python"
       theme="vs-dark"
       onChange={(v) => onChange(v ?? "")}
+      onMount={onMount}
       options={{
         fontSize: 14,
         lineHeight: 22,
