@@ -34,8 +34,15 @@ class ExecuteRequest(BaseModel):
     }
 
 
-class ExecuteResponse(BaseModel):
-    stdout: str
-    stderr: str
-    exit_code: int
-    duration_ms: float
+class InstallRequest(BaseModel):
+    packages: list[str] = Field(..., min_length=1, description="Pip packages to install")
+
+    @field_validator("packages")
+    @classmethod
+    def validate_packages(cls, packages: list[str]) -> list[str]:
+        for pkg in packages:
+            if not _PACKAGE_RE.match(pkg.strip()):
+                raise ValueError(f"Invalid package name: {pkg!r}")
+        return [p.strip() for p in packages]
+
+

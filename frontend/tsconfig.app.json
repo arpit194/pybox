@@ -22,9 +22,8 @@
     "noFallthroughCasesInSwitch": true,
     "strictNullChecks": true,
 
-    /* Path aliases */
     "paths": {
-      "@components/*": ["./src/components/*"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src"]

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/jetbrains-mono";
 
 html, body, #root {
   height: 100%;
@@ -9,33 +12,180 @@ html, body, #root {
 }
 
 @theme inline {
-  /* --- Backgrounds --- */
-  --color-bg-base:          var(--tf-color-bg-base);
-  --color-bg-editor:        var(--tf-color-bg-editor);
-  --color-bg-panel:         var(--tf-color-bg-panel);
-  --color-bg-overlay:       var(--tf-color-bg-overlay);
-  --color-bg-action:        var(--tf-color-bg-action);
-  --color-bg-action-hover:  var(--tf-color-bg-action-hover);
-  --color-bg-action-active: var(--tf-color-bg-action-active);
-  --color-bg-action-subtle: var(--tf-color-bg-action-subtle);
+  /* ── PRIMARY ── */
+  --color-bg-primary:            var(--tf-color-bg-primary);
+  --color-bg-primary-hover:      var(--tf-color-bg-primary-hover);
+  --color-bg-primary-pressed:    var(--tf-color-bg-primary-pressed);
+  --color-bg-primary-disabled:   var(--tf-color-bg-primary-disabled);
+  --color-bg-primary-subtle:     var(--tf-color-bg-primary-subtle);
+  --color-text-primary:          var(--tf-color-text-primary);
+  --color-text-primary-hover:    var(--tf-color-text-primary-hover);
+  --color-text-primary-pressed:  var(--tf-color-text-primary-pressed);
+  --color-text-primary-disabled: var(--tf-color-text-primary-disabled);
+  --color-text-primary-subtle:   var(--tf-color-text-primary-subtle);
+  --color-icon-primary:          var(--tf-color-icon-primary);
+  --color-icon-primary-hover:    var(--tf-color-icon-primary-hover);
+  --color-icon-primary-pressed:  var(--tf-color-icon-primary-pressed);
+  --color-icon-primary-disabled: var(--tf-color-icon-primary-disabled);
+  --color-border-primary:          var(--tf-color-border-primary);
+  --color-border-primary-hover:    var(--tf-color-border-primary-hover);
+  --color-border-primary-pressed:  var(--tf-color-border-primary-pressed);
+  --color-border-primary-disabled: var(--tf-color-border-primary-disabled);
+  --color-border-primary-strong:   var(--tf-color-border-primary-strong);
 
-  /* --- Text --- */
-  --color-text-base:        var(--tf-color-text-base);
-  --color-text-muted:       var(--tf-color-text-muted);
-  --color-text-faint:       var(--tf-color-text-faint);
-  --color-text-on-action:   var(--tf-color-text-on-action);
-  --color-text-accent:      var(--tf-color-text-accent);
+  /* ── SECONDARY ── */
+  --color-bg-secondary:            var(--tf-color-bg-secondary);
+  --color-bg-secondary-hover:      var(--tf-color-bg-secondary-hover);
+  --color-bg-secondary-pressed:    var(--tf-color-bg-secondary-pressed);
+  --color-bg-secondary-disabled:   var(--tf-color-bg-secondary-disabled);
+  --color-bg-secondary-subtle:     var(--tf-color-bg-secondary-subtle);
+  --color-text-secondary:          var(--tf-color-text-secondary);
+  --color-text-secondary-hover:    var(--tf-color-text-secondary-hover);
+  --color-text-secondary-pressed:  var(--tf-color-text-secondary-pressed);
+  --color-text-secondary-disabled: var(--tf-color-text-secondary-disabled);
+  --color-text-secondary-subtle:   var(--tf-color-text-secondary-subtle);
+  --color-icon-secondary:          var(--tf-color-icon-secondary);
+  --color-icon-secondary-hover:    var(--tf-color-icon-secondary-hover);
+  --color-icon-secondary-pressed:  var(--tf-color-icon-secondary-pressed);
+  --color-icon-secondary-disabled: var(--tf-color-icon-secondary-disabled);
+  --color-border-secondary:          var(--tf-color-border-secondary);
+  --color-border-secondary-hover:    var(--tf-color-border-secondary-hover);
+  --color-border-secondary-pressed:  var(--tf-color-border-secondary-pressed);
+  --color-border-secondary-disabled: var(--tf-color-border-secondary-disabled);
+  --color-border-secondary-strong:   var(--tf-color-border-secondary-strong);
 
-  /* --- Borders --- */
-  --color-border-ui:        var(--tf-color-border-ui);
-  --color-border-ui-strong: var(--tf-color-border-ui-strong);
-  --color-border-focus:     var(--tf-color-border-focus);
+  /* ── NEUTRAL ── */
+  --color-bg-neutral:          var(--tf-color-bg-neutral);
+  --color-bg-neutral-hover:    var(--tf-color-bg-neutral-hover);
+  --color-bg-neutral-pressed:  var(--tf-color-bg-neutral-pressed);
+  --color-bg-neutral-disabled: var(--tf-color-bg-neutral-disabled);
+  --color-bg-neutral-subtle:   var(--tf-color-bg-neutral-subtle);
+  --color-bg-neutral-inverse:  var(--tf-color-bg-neutral-inverse);
+  --color-text-neutral:          var(--tf-color-text-neutral);
+  --color-text-neutral-hover:    var(--tf-color-text-neutral-hover);
+  --color-text-neutral-pressed:  var(--tf-color-text-neutral-pressed);
+  --color-text-neutral-disabled: var(--tf-color-text-neutral-disabled);
+  --color-text-neutral-subtle:   var(--tf-color-text-neutral-subtle);
+  --color-text-neutral-inverse:  var(--tf-color-text-neutral-inverse);
+  --color-icon-neutral:          var(--tf-color-icon-neutral);
+  --color-icon-neutral-hover:    var(--tf-color-icon-neutral-hover);
+  --color-icon-neutral-pressed:  var(--tf-color-icon-neutral-pressed);
+  --color-icon-neutral-disabled: var(--tf-color-icon-neutral-disabled);
+  --color-icon-neutral-inverse:  var(--tf-color-icon-neutral-inverse);
+  --color-border-neutral:          var(--tf-color-border-neutral);
+  --color-border-neutral-hover:    var(--tf-color-border-neutral-hover);
+  --color-border-neutral-pressed:  var(--tf-color-border-neutral-pressed);
+  --color-border-neutral-disabled: var(--tf-color-border-neutral-disabled);
+  --color-border-neutral-strong:   var(--tf-color-border-neutral-strong);
 
-  /* --- Output panel --- */
-  --color-text-stdout:      var(--tf-color-text-stdout);
-  --color-text-stderr:      var(--tf-color-text-stderr);
+  /* ── SUCCESS ── */
+  --color-bg-success:            var(--tf-color-bg-success);
+  --color-bg-success-hover:      var(--tf-color-bg-success-hover);
+  --color-bg-success-pressed:    var(--tf-color-bg-success-pressed);
+  --color-bg-success-disabled:   var(--tf-color-bg-success-disabled);
+  --color-bg-success-subtle:     var(--tf-color-bg-success-subtle);
+  --color-text-success:          var(--tf-color-text-success);
+  --color-text-success-hover:    var(--tf-color-text-success-hover);
+  --color-text-success-pressed:  var(--tf-color-text-success-pressed);
+  --color-text-success-disabled: var(--tf-color-text-success-disabled);
+  --color-icon-success:          var(--tf-color-icon-success);
+  --color-icon-success-hover:    var(--tf-color-icon-success-hover);
+  --color-icon-success-pressed:  var(--tf-color-icon-success-pressed);
+  --color-icon-success-disabled: var(--tf-color-icon-success-disabled);
+  --color-border-success:          var(--tf-color-border-success);
+  --color-border-success-hover:    var(--tf-color-border-success-hover);
+  --color-border-success-pressed:  var(--tf-color-border-success-pressed);
+  --color-border-success-disabled: var(--tf-color-border-success-disabled);
 
-  /* --- Spacing --- */
+  /* ── WARNING ── */
+  --color-bg-warning:            var(--tf-color-bg-warning);
+  --color-bg-warning-hover:      var(--tf-color-bg-warning-hover);
+  --color-bg-warning-pressed:    var(--tf-color-bg-warning-pressed);
+  --color-bg-warning-disabled:   var(--tf-color-bg-warning-disabled);
+  --color-bg-warning-subtle:     var(--tf-color-bg-warning-subtle);
+  --color-text-warning:          var(--tf-color-text-warning);
+  --color-text-warning-hover:    var(--tf-color-text-warning-hover);
+  --color-text-warning-pressed:  var(--tf-color-text-warning-pressed);
+  --color-text-warning-disabled: var(--tf-color-text-warning-disabled);
+  --color-icon-warning:          var(--tf-color-icon-warning);
+  --color-icon-warning-hover:    var(--tf-color-icon-warning-hover);
+  --color-icon-warning-pressed:  var(--tf-color-icon-warning-pressed);
+  --color-icon-warning-disabled: var(--tf-color-icon-warning-disabled);
+  --color-border-warning:          var(--tf-color-border-warning);
+  --color-border-warning-hover:    var(--tf-color-border-warning-hover);
+  --color-border-warning-pressed:  var(--tf-color-border-warning-pressed);
+  --color-border-warning-disabled: var(--tf-color-border-warning-disabled);
+
+  /* ── ERROR ── */
+  --color-bg-error:            var(--tf-color-bg-error);
+  --color-bg-error-hover:      var(--tf-color-bg-error-hover);
+  --color-bg-error-pressed:    var(--tf-color-bg-error-pressed);
+  --color-bg-error-disabled:   var(--tf-color-bg-error-disabled);
+  --color-bg-error-subtle:     var(--tf-color-bg-error-subtle);
+  --color-text-error:          var(--tf-color-text-error);
+  --color-text-error-hover:    var(--tf-color-text-error-hover);
+  --color-text-error-pressed:  var(--tf-color-text-error-pressed);
+  --color-text-error-disabled: var(--tf-color-text-error-disabled);
+  --color-icon-error:          var(--tf-color-icon-error);
+  --color-icon-error-hover:    var(--tf-color-icon-error-hover);
+  --color-icon-error-pressed:  var(--tf-color-icon-error-pressed);
+  --color-icon-error-disabled: var(--tf-color-icon-error-disabled);
+  --color-border-error:          var(--tf-color-border-error);
+  --color-border-error-hover:    var(--tf-color-border-error-hover);
+  --color-border-error-pressed:  var(--tf-color-border-error-pressed);
+  --color-border-error-disabled: var(--tf-color-border-error-disabled);
+
+  /* ── INFO ── */
+  --color-bg-info:            var(--tf-color-bg-info);
+  --color-bg-info-hover:      var(--tf-color-bg-info-hover);
+  --color-bg-info-pressed:    var(--tf-color-bg-info-pressed);
+  --color-bg-info-disabled:   var(--tf-color-bg-info-disabled);
+  --color-bg-info-subtle:     var(--tf-color-bg-info-subtle);
+  --color-text-info:          var(--tf-color-text-info);
+  --color-text-info-hover:    var(--tf-color-text-info-hover);
+  --color-text-info-pressed:  var(--tf-color-text-info-pressed);
+  --color-text-info-disabled: var(--tf-color-text-info-disabled);
+  --color-icon-info:          var(--tf-color-icon-info);
+  --color-icon-info-hover:    var(--tf-color-icon-info-hover);
+  --color-icon-info-pressed:  var(--tf-color-icon-info-pressed);
+  --color-icon-info-disabled: var(--tf-color-icon-info-disabled);
+  --color-border-info:          var(--tf-color-border-info);
+  --color-border-info-hover:    var(--tf-color-border-info-hover);
+  --color-border-info-pressed:  var(--tf-color-border-info-pressed);
+  --color-border-info-disabled: var(--tf-color-border-info-disabled);
+
+  /* ── SURFACE / LAYOUT ── */
+  --color-bg-surface:         var(--tf-color-bg-surface);
+  --color-bg-surface-hover:   var(--tf-color-bg-surface-hover);
+  --color-bg-surface-raised:  var(--tf-color-bg-surface-raised);
+  --color-bg-surface-overlay: var(--tf-color-bg-surface-overlay);
+  --color-bg-container:       var(--tf-color-bg-container);
+  --color-bg-container-hover: var(--tf-color-bg-container-hover);
+  --color-bg-card:            var(--tf-color-bg-card);
+  --color-bg-card-hover:      var(--tf-color-bg-card-hover);
+  --color-bg-navbar:          var(--tf-color-bg-navbar);
+  --color-bg-navbar-hover:    var(--tf-color-bg-navbar-hover);
+
+  /* ── ON-COLOR ── */
+  --color-text-on-primary:   var(--tf-color-text-on-primary);
+  --color-text-on-secondary: var(--tf-color-text-on-secondary);
+  --color-text-on-success:   var(--tf-color-text-on-success);
+  --color-text-on-warning:   var(--tf-color-text-on-warning);
+  --color-text-on-error:     var(--tf-color-text-on-error);
+  --color-text-on-info:      var(--tf-color-text-on-info);
+  --color-icon-on-primary:   var(--tf-color-icon-on-primary);
+  --color-icon-on-secondary: var(--tf-color-icon-on-secondary);
+  --color-icon-on-success:   var(--tf-color-icon-on-success);
+  --color-icon-on-warning:   var(--tf-color-icon-on-warning);
+  --color-icon-on-error:     var(--tf-color-icon-on-error);
+  --color-icon-on-info:      var(--tf-color-icon-on-info);
+
+  /* ── FOCUS & LINKS ── */
+  --color-border-focus:    var(--tf-color-border-focus);
+  --color-text-link:       var(--tf-color-text-link);
+  --color-text-link-hover: var(--tf-color-text-link-hover);
+
+  /* ── Spacing ── */
   --spacing-xs:    var(--tf-spacing-xs);
   --spacing-sm:    var(--tf-spacing-sm);
   --spacing-md:    var(--tf-spacing-md);
@@ -45,22 +195,70 @@ html, body, #root {
   --spacing-3xl:   var(--tf-spacing-3xl);
   --spacing-panel: var(--tf-spacing-panel);
 
-  /* --- Border radius --- */
+  /* ── Border radius ── */
   --radius-sm:   var(--tf-radius-sm);
   --radius-md:   var(--tf-radius-md);
   --radius-lg:   var(--tf-radius-lg);
   --radius-xl:   var(--tf-radius-xl);
   --radius-full: var(--tf-radius-full);
 
-  /* --- Shadows --- */
+  /* ── Shadows ── */
   --shadow-sm: var(--tf-shadow-sm);
   --shadow-md: var(--tf-shadow-md);
   --shadow-lg: var(--tf-shadow-lg);
 
-  /* Animation */
+  /* ── Animation ── */
   --animate-spin: spin 1s linear infinite;
+
+  /* ── Typography ── */
+  --font-mono: 'JetBrains Mono Variable', monospace;
+
+  /* ── shadcn vars → ThemeForge (direct, no :root intermediary) ── */
+  --color-background:         var(--tf-color-bg-surface);
+  --color-foreground:         var(--tf-color-text-neutral);
+  --color-card:               var(--tf-color-bg-card);
+  --color-card-foreground:    var(--tf-color-text-neutral);
+  --color-popover:            var(--tf-color-bg-surface-overlay);
+  --color-popover-foreground: var(--tf-color-text-neutral);
+  --color-primary:            var(--tf-color-bg-primary);
+  --color-primary-foreground: var(--tf-color-text-on-primary);
+  --color-secondary:          var(--tf-color-bg-secondary);
+  --color-secondary-foreground: var(--tf-color-text-on-secondary);
+  --color-muted:              var(--tf-color-bg-neutral-subtle);
+  --color-muted-foreground:   var(--tf-color-text-neutral-subtle);
+  --color-accent:             var(--tf-color-bg-primary-subtle);
+  --color-accent-foreground:  var(--tf-color-text-primary);
+  --color-destructive:        var(--tf-color-text-error);
+  --color-border:             var(--tf-color-border-neutral);
+  --color-input:              var(--tf-color-border-neutral);
+  --color-ring:               var(--tf-color-border-focus);
+  --color-chart-1: oklch(0.646 0.222 41.116);
+  --color-chart-2: oklch(0.6   0.118 184.704);
+  --color-chart-3: oklch(0.398 0.07  227.392);
+  --color-chart-4: oklch(0.828 0.189 84.429);
+  --color-chart-5: oklch(0.769 0.188 70.08);
+  --color-sidebar:                    var(--tf-color-bg-surface);
+  --color-sidebar-foreground:         var(--tf-color-text-neutral);
+  --color-sidebar-primary:            var(--tf-color-bg-primary);
+  --color-sidebar-primary-foreground: var(--tf-color-text-on-primary);
+  --color-sidebar-accent:             var(--tf-color-bg-primary-subtle);
+  --color-sidebar-accent-foreground:  var(--tf-color-text-primary);
+  --color-sidebar-border:             var(--tf-color-border-neutral);
+  --color-sidebar-ring:               var(--tf-color-border-focus);
+  --radius-2xl: calc(0.5rem * 1.8);
+  --radius-3xl: calc(0.5rem * 2.2);
+  --radius-4xl: calc(0.5rem * 2.6);
 }
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
 }

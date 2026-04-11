@@ -2,14 +2,17 @@ import { useEffect, useRef } from "react";
 import MonacoEditor from "@monaco-editor/react";
 import type { Monaco } from "@monaco-editor/react";
 import type { editor, Position } from "monaco-editor";
+import { useTheme } from "@arpit194/themeforge";
 import { PylspClient } from "./PylspClient";
 
 type EditorPaneProps = {
   value: string;
   onChange: (value: string) => void;
+  onClientReady?: (client: PylspClient) => void;
 };
 
-export function EditorPane({ value, onChange }: EditorPaneProps) {
+export function EditorPane({ value, onChange, onClientReady }: EditorPaneProps) {
+  const { isDark } = useTheme();
   const clientRef = useRef<PylspClient | null>(null);
 
   useEffect(() => {
@@ -26,6 +29,7 @@ export function EditorPane({ value, onChange }: EditorPaneProps) {
       monaco,
     );
     clientRef.current = client;
+    onClientReady?.(client);
 
     monaco.languages.registerCompletionItemProvider("python", {
       triggerCharacters: [".", " ", "("],
@@ -46,7 +50,7 @@ export function EditorPane({ value, onChange }: EditorPaneProps) {
     <MonacoEditor
       value={value}
       language="python"
-      theme="vs-dark"
+      theme={isDark ? "vs-dark" : "vs"}
       onChange={(v) => onChange(v ?? "")}
       onMount={onMount}
       options={{

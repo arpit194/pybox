@@ -1,26 +1,6 @@
 # PyBox — Python Code Sandbox
 
-A browser-based Python sandbox where users can write and execute Python scripts with a rich editor experience, similar to CodeSandbox but focused on Python.
-
----
-
-## Project Overview
-
-PyBox lets users write Python code in the browser with a Monaco editor (the same editor powering VS Code), run it on the backend, and see live output — stdout, stderr, and logs — returned in real time.
-
-### Planned Scope
-
-**Phase 1 — Core execution (current focus)**
-- Backend: accepts a Python script, runs it in an isolated environment, and returns stdout / stderr / exit code.
-- Frontend: Monaco editor with Python syntax highlighting and basic autocomplete (Pylsp / Monaco language client). A "Run" button sends the code to the backend and displays the output.
-
-**Phase 2 — Package support**
-- Let users specify pip packages to install before execution (per-run or per-session).
-- Backend manages ephemeral virtual environments or containerised sandboxes per session.
-
-**Phase 3 — File system**
-- Virtual file system in the editor: users can create multiple `.py` files, a `requirements.txt`, data files, etc.
-- Execution entry point is configurable (e.g., `main.py`).
+A browser-based Python sandbox where users write and execute Python scripts in a Monaco editor, with live streaming output and pylsp-powered autocomplete.
 
 ---
 
@@ -29,47 +9,98 @@ PyBox lets users write Python code in the browser with a Monaco editor (the same
 ```
 pybox/
 ├── CLAUDE.md          # This file
-├── backend/           # Python execution server
-│   └── ...
-└── frontend/          # Monaco-based editor UI
-    └── ...
+├── REQUIREMENTS.md    # POC requirements and decisions
+├── DEPLOYMENT.md      # Deployment checklist and considerations
+├── backend/           # FastAPI execution server
+│   ├── CLAUDE.md      # Backend-specific guidance
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── core/      # Settings (pydantic-settings)
+│   │   ├── router/    # URL → controller mappings
+│   │   ├── controller/# HTTP layer
+│   │   ├── service/   # Business logic (runner, venv cache)
+│   │   └── schemas/   # Pydantic request models
+│   ├── .env           # Local config (gitignored)
+│   ├── .env.example   # Config template
+│   └── requirements.txt
+└── frontend/          # React + Monaco editor UI
+    ├── CLAUDE.md      # Frontend-specific guidance
+    └── src/
+        ├── api/       # SSE client + types
+        ├── components/
+        │   ├── Home/  # Editor, output, packages, LSP client
+        │   └── Root/  # App shell
+        └── routes/    # TanStack Router file-based routes
 ```
 
 ---
 
-## Backend
+## What's Built (POC)
 
-**Language / Runtime:** Python (FastAPI recommended for async streaming support)
-
-**Responsibilities:**
-- `POST /execute` — receive a script string, run it, return `{ stdout, stderr, exit_code, duration_ms }`.
-- Sandboxing: run user code in a subprocess (or Docker container) with resource limits (CPU, memory, wall-clock timeout).
-- (Phase 2) `POST /execute` extended with a `packages: string[]` field — install packages into a throw-away venv before execution.
-- (Phase 3) Accept a virtual file tree, materialise it on disk, run the entry point.
-
-**Key constraints:**
-- Never run user code in the same process as the server.
-- Enforce a wall-clock timeout (default 10 s) and memory cap.
-- Stream output lines over SSE or WebSocket for a live feel (Phase 1.5).
+| Feature | Status |
+|---------|--------|
+| Python execution via subprocess | ✅ |
+| Live SSE streaming (status / stdout / stderr) | ✅ |
+| Package support with cached venvs | ✅ |
+| Install button (separate from run) | ✅ |
+| pylsp autocomplete + hover + diagnostics | ✅ |
+| Autocomplete for installed packages | ✅ (via jedi environment update) |
+| Execution timeout enforcement | ✅ |
 
 ---
 
-## Frontend
+## Current Architecture
 
-**Stack:** React + TypeScript, Monaco Editor (`@monaco-editor/react`), Tailwind CSS.
+```
+Browser
+  ├── POST /api/v1/execute  →  SSE stream (status/stdout/stderr/done/error)
+  ├── POST /api/v1/install  →  SSE stream (status/done/error)
+  └── WS   /api/v1/lsp      ↔  pylsp subprocess (LSP bridge)
+```
 
-**Responsibilities:**
-- Monaco editor configured for Python (language = `"python"`).
-- Python autocomplete via Monaco's built-in tokenisation + optionally wiring up Pyright/Pylsp via a language server proxy.
-- "Run" button — POST code to backend, display output in a terminal-style panel below the editor.
-- (Phase 2) Package input — a small text field / tag input where users list pip packages.
-- (Phase 3) File explorer sidebar for the virtual file system.
+- **Execution:** `asyncio.create_subprocess_exec` — code runs as server user (POC only)
+- **Package isolation:** venvs cached at `backend/.venv-cache/<sha256[:12]>/`, keyed by sorted package list
+- **LSP:** pylsp subprocess per WebSocket connection, jedi environment updated after install
+- **No database** — fully stateless POC
+
+---
+
+## Running Locally
+
+**Backend:**
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+Or use VS Code: **Run & Debug → Backend (uvicorn)** (F5)
+
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev   # http://localhost:5173
+```
+
+---
+
+## POC Limitations
+
+- Code runs as the server's OS user — **no real isolation**
+- No auth, no rate limiting
+- Venv cache unbounded (no TTL/LRU)
+- No persistence — state lost on refresh
+- Single script only — no multi-file support
+
+See `DEPLOYMENT.md` for what needs to change before any public deployment.
 
 ---
 
 ## Development Guidelines
 
-- Keep backend and frontend completely decoupled; they communicate only via HTTP (or WebSocket).
-- The backend must never trust user input — always sanitise, timeout, and resource-limit execution.
-- Prefer streaming output over waiting for the full script to finish.
-- Autocomplete quality matters: invest in a proper language server integration rather than simple keyword lists.
+- Backend and frontend communicate only via HTTP/SSE/WebSocket — keep them decoupled.
+- Never trust user input — always validate packages, enforce timeouts.
+- SSE is the output transport — don't add batch JSON responses to the execute/install endpoints.
+- Use semantic ThemeForge tokens in all frontend components — never raw Tailwind colour shades.
+- See `backend/CLAUDE.md` and `frontend/CLAUDE.md` for layer-specific guidance.

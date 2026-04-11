@@ -8,13 +8,11 @@ class Settings(BaseSettings):
 
     # Execution limits
     EXECUTION_TIMEOUT_SECONDS: int = 10
-    PACKAGE_INSTALL_TIMEOUT_SECONDS: int = 120  # pip install can be slow
-    EXECUTION_MEMORY_LIMIT_MB: int = 128
-    EXECUTION_CPU_QUOTA: int = 50000  # Docker cpu_quota (50% of one core)
+    PACKAGE_INSTALL_TIMEOUT_SECONDS: int = 120
+    EXECUTION_MEMORY_LIMIT_MB: int = 256
 
-    # Docker
-    SANDBOX_IMAGE: str = "pybox-sandbox:latest"
-    DOCKER_NETWORK: str = "none"  # Disable network in user containers
+    # Venv cache
+    VENV_CACHE_DIR: str = ".venv-cache"
 
     class Config:
         env_file = ".env"

@@ -1,13 +1,20 @@
 import { useRef, useState } from "react";
-import { PackageIcon, XIcon } from "@phosphor-icons/react";
+import { PackageIcon, XIcon, CheckIcon, WarningIcon } from "@phosphor-icons/react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
+
+export type InstallState = "idle" | "installing" | "done" | "error";
 
 type PackageInputProps = {
   packages: string[];
   onChange: (packages: string[]) => void;
   disabled?: boolean;
+  installState: InstallState;
+  onInstall: () => void;
 };
 
-export function PackageInput({ packages, onChange, disabled }: PackageInputProps) {
+export function PackageInput({ packages, onChange, disabled, installState, onInstall }: PackageInputProps) {
   const [draft, setDraft] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -34,30 +41,34 @@ export function PackageInput({ packages, onChange, disabled }: PackageInputProps
     }
   }
 
+  const canInstall = packages.length > 0 && installState !== "installing" && !disabled;
+
+  const installVariant =
+    installState === "error" ? "destructive" :
+    installState === "done" ? "secondary" :
+    "outline";
+
   return (
     <div
-      className="flex items-center gap-2 px-3 h-9 border-b border-border-ui bg-bg-base shrink-0 cursor-text"
+      className="flex items-center gap-2 px-3 h-9 border-b border-border-neutral bg-bg-surface shrink-0 cursor-text"
       onClick={() => inputRef.current?.focus()}
     >
-      <PackageIcon size={13} weight="duotone" className="text-text-faint shrink-0" />
+      <PackageIcon size={13} weight="duotone" className="text-text-neutral-disabled shrink-0" />
 
       <div className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
         {packages.map((pkg) => (
-          <span
-            key={pkg}
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-mono font-medium bg-bg-action-subtle border border-border-ui text-text-accent"
-          >
+          <Badge key={pkg} variant="outline">
             {pkg}
-            {!disabled && (
+            {!disabled && installState !== "installing" && (
               <button
                 onClick={(e) => { e.stopPropagation(); removePackage(pkg); }}
-                className="text-text-faint hover:text-text-base transition-colors"
+                className="text-text-neutral-disabled hover:text-text-neutral transition-colors"
                 aria-label={`Remove ${pkg}`}
               >
                 <XIcon size={10} weight="bold" />
               </button>
             )}
-          </span>
+          </Badge>
         ))}
 
         <input
@@ -66,12 +77,32 @@ export function PackageInput({ packages, onChange, disabled }: PackageInputProps
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={onKeyDown}
           onBlur={() => { if (draft) addPackage(draft); }}
-          disabled={disabled}
+          disabled={disabled || installState === "installing"}
           placeholder={packages.length === 0 ? "Add packages (e.g. numpy, requests)…" : ""}
-          className="flex-1 min-w-24 bg-transparent text-[12px] text-text-muted placeholder:text-text-faint outline-none font-mono disabled:opacity-50"
+          className="flex-1 min-w-24 bg-transparent text-[12px] text-text-neutral-subtle placeholder:text-text-neutral-disabled outline-none font-mono disabled:opacity-50"
           spellCheck={false}
         />
       </div>
+
+      {packages.length > 0 && (
+        <Button
+          variant={installVariant}
+          size="sm"
+          onClick={(e) => { e.stopPropagation(); if (canInstall) onInstall(); }}
+          disabled={!canInstall}
+        >
+          {installState === "installing" && <Spinner className="size-3" />}
+          {installState === "done" && <CheckIcon weight="bold" />}
+          {installState === "error" && <WarningIcon weight="bold" />}
+          {installState === "idle" && <PackageIcon weight="duotone" />}
+          <span>
+            {installState === "installing" ? "Installing…"
+              : installState === "done" ? "Installed"
+              : installState === "error" ? "Failed"
+              : "Install"}
+          </span>
+        </Button>
+      )}
     </div>
   );
 }

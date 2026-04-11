@@ -218,6 +218,24 @@ export class PylspClient {
     return c.value ?? null;
   }
 
+  // ── Environment ──────────────────────────────────────────────────────────
+
+  /**
+   * Tell pylsp/jedi to use a specific Python interpreter for analysis.
+   * Call this after packages are installed so completions work for those packages.
+   */
+  setEnvironment(pythonPath: string) {
+    this.notify("workspace/didChangeConfiguration", {
+      settings: {
+        pylsp: {
+          plugins: {
+            jedi: { environment: pythonPath },
+          },
+        },
+      },
+    });
+  }
+
   // ── Cleanup ───────────────────────────────────────────────────────────────
 
   dispose() {
